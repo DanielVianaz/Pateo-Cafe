@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pateo Cafe — Gerador de QR Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rosa-principal: #E8758A;
+      --rosa-claro: #F5C2CC;
+      --rosa-escuro: #C45072;
+      --creme: #FDF6F0;
+      --dourado: #C9A96E;
+      --texto-escuro: #2C1A1D;
+      --texto-medio: #6B4C52;
+      --branco: #FFFFFF;
+      --sombra: rgba(200, 80, 114, 0.18);
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--creme);
+      color: var(--texto-escuro);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: 24px;
+      box-shadow: 0 8px 48px var(--sombra);
+      padding: 40px 36px 36px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .brand {
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-principal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--texto-medio);
+      margin-top: 5px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rosa-claro), var(--dourado));
+      border-radius: 2px;
+      margin: 20px auto;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--texto-medio);
+      text-align: left;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--rosa-claro);
+      border-radius: 12px;
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      color: var(--texto-escuro);
+      background: var(--creme);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="url"]:focus {
+      border-color: var(--rosa-principal);
+      box-shadow: 0 0 0 3px rgba(232,117,138,0.15);
+    }
+
+    input[type="url"]::placeholder { color: #c8a0a8; }
+
+    .btn-generate {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-principal));
+      color: var(--branco);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(196,80,114,0.3);
+    }
+
+    .btn-generate:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(196,80,114,0.38);
+    }
+
+    .btn-generate:active { transform: translateY(0); }
+
+    /* QR output */
+    #qr-output {
+      display: none;
+      margin-top: 32px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .qr-frame {
+      display: inline-block;
+      background: var(--branco);
+      border: 3px solid var(--rosa-claro);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 20px var(--sombra);
+      position: relative;
+    }
+
+    .qr-frame::before {
+      content: "Pateo Cafe";
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--rosa-escuro);
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .qr-frame::after {
+      content: "📱 Scan para o menu";
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--texto-medio);
+      margin-top: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    #qr-canvas { display: block; }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background: var(--dourado);
+      color: var(--branco);
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(201,169,110,0.35);
+    }
+
+    .btn-download:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .url-display {
+      font-size: 11px;
+      color: var(--texto-medio);
+      margin-top: 10px;
+      word-break: break-all;
+      font-style: italic;
+    }
+
+    .error-msg {
+      color: var(--rosa-escuro);
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">
+    <h1>Pateo Cafe</h1>
+    <p>Gerador de QR Code · Menu Digital</p>
+  </div>
+  <div class="divider"></div>
+
+  <label for="url-input">URL do Netlify</label>
+  <div class="input-wrap">
+    <input type="url" id="url-input"
+      placeholder="https://pateo-cafe.netlify.app"
+      autocomplete="off" spellcheck="false" />
+  </div>
+
+  <button class="btn-generate" onclick="generateQR()">✨ Gerar QR Code</button>
+  <p class="error-msg" id="error-msg">Por favor insere um URL válido (começa com https://)</p>
+
+  <div id="qr-output">
+    <div class="qr-frame">
+      <div id="qr-canvas"></div>
+    </div>
+    <br/>
+    <button class="btn-download" onclick="downloadQR()">⬇ Download PNG</button>
+    <p class="url-display" id="url-display"></p>
+  </div>
+</div>
+
+<script>
+  let qrInstance = null;
+
+  function generateQR() {
+    const input = document.getElementById("url-input");
+    const url = input.value.trim();
+    const errMsg = document.getElementById("error-msg");
+
+    if (!url || (!url.startsWith("http://") && !url.startsWith("https://"))) {
+      errMsg.style.display = "block";
+      return;
+    }
+    errMsg.style.display = "none";
+
+    const container = document.getElementById("qr-canvas");
+    container.innerHTML = "";
+
+    if (qrInstance) { qrInstance = null; }
+
+    qrInstance = new QRCode(container, {
+      text: url,
+      width: 220,
+      height: 220,
+      colorDark: "#2C1A1D",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("qr-output").style.display = "block";
+    document.getElementById("url-display").textContent = url;
+    document.getElementById("qr-output").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function downloadQR() {
+    const canvas = document.querySelector("#qr-canvas canvas");
+    const img = document.querySelector("#qr-canvas img");
+
+    if (canvas) {
+      const link = document.createElement("a");
+      link.download = "pateo-cafe-qrcode.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    } else if (img) {
+      // Fallback: open image in new tab
+      window.open(img.src, "_blank");
+    }
+  }
+
+  // Allow Enter key to trigger generation
+  document.getElementById("url-input").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") generateQR();
+  });
+</script>
+</body>
+</html>

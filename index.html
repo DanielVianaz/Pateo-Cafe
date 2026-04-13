@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pateo Cafe — Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <script src="data.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rosa-principal: #E8758A;
+      --rosa-claro: #F5C2CC;
+      --rosa-escuro: #C45072;
+      --creme: #FDF6F0;
+      --dourado: #C9A96E;
+      --texto-escuro: #2C1A1D;
+      --texto-medio: #6B4C52;
+      --branco: #FFFFFF;
+      --sombra: rgba(200, 80, 114, 0.15);
+      --header-height: 0px;
+      --infobar-height: 0px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--creme);
+      color: var(--texto-escuro);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── WRAPPER ── */
+    .page-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      background: var(--creme);
+      min-height: 100vh;
+      box-shadow: 0 0 60px rgba(196,80,114,0.12);
+    }
+
+    /* ── HEADER ── */
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 100;
+      background: linear-gradient(160deg, var(--rosa-escuro) 0%, var(--rosa-principal) 100%);
+      padding: 18px 20px 14px;
+      box-shadow: 0 4px 24px rgba(196,80,114,0.25);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--branco);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .header-brand .subtitle {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+      font-style: italic;
+    }
+
+    /* Language flags */
+    .lang-selector {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      padding: 2px 1px 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.15s;
+      border-radius: 2px;
+    }
+
+    .lang-btn:hover { transform: scale(1.15); }
+    .lang-btn.active { border-bottom-color: var(--dourado); }
+
+    .header-credit {
+      text-align: right;
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── INFO BAR ── */
+    #info-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 99;
+      background: var(--branco);
+      box-shadow: 0 2px 12px var(--sombra);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      gap: 6px;
+    }
+
+    .info-hours {
+      font-size: 11.5px;
+      color: var(--texto-medio);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .info-hours span { font-weight: 700; color: var(--texto-escuro); }
+
+    .info-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-directions, .btn-phone {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Lato', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 20px;
+      padding: 5px 10px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-directions {
+      background: var(--rosa-escuro);
+      color: var(--branco);
+    }
+
+    .btn-directions:hover { background: var(--texto-escuro); }
+
+    .btn-phone {
+      background: transparent;
+      color: var(--rosa-escuro);
+      border: 1.5px solid var(--rosa-claro);
+    }
+
+    .btn-phone:hover { background: var(--rosa-claro); }
+
+    /* ── MAIN CONTENT OFFSET ── */
+    .content-offset {
+      padding-top: calc(var(--header-height) + var(--infobar-height));
+    }
+
+    /* ── CATEGORY NAV ── */
+    #cat-nav {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 98;
+      background: var(--branco);
+      border-bottom: 1px solid var(--rosa-claro);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      display: flex;
+      gap: 0;
+      padding: 0 8px;
+    }
+
+    #cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 10px 12px 8px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      border-bottom: 3px solid transparent;
+      font-family: 'Lato', sans-serif;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--texto-medio);
+      white-space: nowrap;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .cat-tab .cat-icon { font-size: 18px; line-height: 1; }
+    .cat-tab:hover { color: var(--rosa-principal); }
+
+    .cat-tab.active {
+      color: var(--rosa-escuro);
+      font-weight: 700;
+      border-bottom-color: var(--dourado);
+    }
+
+    /* ── SECTIONS ── */
+    .menu-section {
+      padding: 0 16px 8px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 0 12px;
+      border-bottom: 1px solid var(--rosa-claro);
+      margin-bottom: 14px;
+    }
+
+    .section-icon { font-size: 22px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--texto-escuro);
+    }
+
+    /* ── MENU CARDS ── */
+    .menu-card {
+      background: var(--branco);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px var(--sombra);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(200,80,114,0.22);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--texto-escuro);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--rosa-escuro);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--texto-medio);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      line-height: 1.4;
+    }
+
+    .tag-veg   { background: #F0FAF0; color: #3a7a3a; }
+    .tag-vegan { background: #EAF7EA; color: #2d6b2d; }
+    .tag-fish  { background: #EEF5FF; color: #2255a4; }
+    .tag-meat  { background: #FFF1EE; color: #a03020; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(160deg, var(--rosa-escuro) 0%, var(--rosa-principal) 100%);
+      padding: 36px 24px 40px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-style: italic;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-ig {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .footer-ig:hover { opacity: 0.75; }
+
+    .footer-ig svg { width: 18px; height: 18px; fill: var(--branco); }
+
+    .footer-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--branco);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer-rating .stars { color: #FFD700; font-size: 14px; }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.3);
+      margin: 18px auto;
+    }
+
+    .footer-address {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    /* ── LANG FADE ── */
+    .lang-fade {
+      transition: opacity 0.18s ease;
+    }
+    .lang-fade.fading { opacity: 0; }
+
+    /* ── SCROLLBAR (desktop) ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--rosa-claro); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-top">
+      <div class="header-brand">
+        <h1>Pateo Cafe</h1>
+        <div class="subtitle lang-fade" id="header-concept"></div>
+      </div>
+      <div class="lang-selector" id="lang-selector"></div>
+    </div>
+    <div class="header-credit">Desenvolvido por Daniel Viana</div>
+  </header>
+
+  <!-- INFO BAR -->
+  <div id="info-bar">
+    <div class="info-hours lang-fade" id="info-hours"></div>
+    <div class="info-actions">
+      <a class="btn-directions lang-fade" id="btn-directions" href="#" target="_blank" rel="noopener">
+        📍 <span id="directions-label"></span>
+      </a>
+      <a class="btn-phone" id="btn-phone" href="tel:+351912210403">📞 912 210 403</a>
+    </div>
+  </div>
+
+  <!-- SPACER: filled by JS once header heights are known -->
+  <div id="spacer"></div>
+
+  <!-- CATEGORY NAV -->
+  <nav id="cat-nav"></nav>
+
+  <!-- MENU CONTENT -->
+  <main id="menu-content" class="lang-fade"></main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-quote">"Join us in celebrating a union of love, laughter and happiness"</p>
+    <div class="footer-divider"></div>
+    <div class="footer-social">
+      <a class="footer-ig" href="https://instagram.com/pateo_cafe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.333.014 7.053.072 5.775.13 4.602.402 3.635 1.368 2.67 2.335 2.396 3.508 2.338 4.786 2.28 6.066 2.163 6.475 2.163 12c0 5.524.014 5.933.072 7.214.058 1.278.33 2.45 1.297 3.418.967.967 2.14 1.239 3.418 1.297C8.033 23.986 8.441 24 12 24c3.559 0 3.967-.014 5.247-.072 1.278-.058 2.45-.33 3.418-1.297.967-.967 1.239-2.14 1.297-3.418.058-1.28.072-1.69.072-7.213 0-5.525-.014-5.933-.072-7.214-.058-1.278-.33-2.45-1.297-3.418C19.698.402 18.525.13 17.247.072 15.967.014 15.559 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+        </svg>
+        @pateo_cafe
+      </a>
+      <div class="footer-rating">
+        <span class="stars">⭐</span> 4.8 Google
+      </div>
+    </div>
+    <p class="footer-address">R. da Junqueira 200 · 1300-346 Lisboa</p>
+  </footer>
+
+</div><!-- /page-wrap -->
+
+<script>
+(function () {
+  /* ── i18n strings ── */
+  const UI_STRINGS = {
+    directions: { pt:"Como Chegar", en:"How to Get There", fr:"Comment y aller", es:"Cómo llegar", de:"Wie komme ich hin", it:"Come arrivare" }
+  };
+
+  const TAG_MAP = {
+    veg:   { icon:"🌱", cls:"tag-veg" },
+    vegan: { icon:"🌿", cls:"tag-vegan" },
+    fish:  { icon:"🐟", cls:"tag-fish" },
+    meat:  { icon:"🥩", cls:"tag-meat" }
+  };
+
+  const TAG_LABELS = {
+    veg:   { pt:"Veg", en:"Veg", fr:"Vég", es:"Veg", de:"Veg", it:"Veg" },
+    vegan: { pt:"Vegan", en:"Vegan", fr:"Végan", es:"Vegano", de:"Vegan", it:"Vegano" },
+    fish:  { pt:"Peixe", en:"Fish", fr:"Poisson", es:"Pescado", de:"Fisch", it:"Pesce" },
+    meat:  { pt:"Carne", en:"Meat", fr:"Viande", es:"Carne", de:"Fleisch", it:"Carne" }
+  };
+
+  const FLAGS = [
+    { code:"pt", flag:"🇵🇹" },
+    { code:"en", flag:"🇬🇧" },
+    { code:"fr", flag:"🇫🇷" },
+    { code:"es", flag:"🇪🇸" },
+    { code:"de", flag:"🇩🇪" },
+    { code:"it", flag:"🇮🇹" }
+  ];
+
+  /* ── State ── */
+  function detectLang() {
+    const saved = localStorage.getItem("pateo-lang");
+    if (saved) return saved;
+    const nav = (navigator.language || "pt").substring(0,2).toLowerCase();
+    return ["pt","en","fr","es","de","it"].includes(nav) ? nav : "pt";
+  }
+
+  let currentLang = detectLang();
+  let activeSection = MENU_DATA.sections[0].id;
+
+  /* ── Build language selector ── */
+  const langSelector = document.getElementById("lang-selector");
+  FLAGS.forEach(({ code, flag }) => {
+    const btn = document.createElement("button");
+    btn.className = "lang-btn" + (code === currentLang ? " active" : "");
+    btn.textContent = flag;
+    btn.title = code.toUpperCase();
+    btn.dataset.lang = code;
+    btn.addEventListener("click", () => switchLang(code));
+    langSelector.appendChild(btn);
+  });
+
+  /* ── Build category nav ── */
+  const catNav = document.getElementById("cat-nav");
+  MENU_DATA.sections.forEach(sec => {
+    const btn = document.createElement("button");
+    btn.className = "cat-tab" + (sec.id === activeSection ? " active" : "");
+    btn.dataset.id = sec.id;
+    btn.innerHTML = `<span class="cat-icon">${sec.icon}</span><span class="cat-label">${sec.title[currentLang] || sec.title.pt}</span>`;
+    btn.addEventListener("click", () => scrollToSection(sec.id));
+    catNav.appendChild(btn);
+  });
+
+  /* ── Build menu content ── */
+  const menuContent = document.getElementById("menu-content");
+
+  MENU_DATA.sections.forEach(sec => {
+    const sectionEl = document.createElement("section");
+    sectionEl.className = "menu-section";
+    sectionEl.id = "sec-" + sec.id;
+
+    const header = document.createElement("div");
+    header.className = "section-header";
+    header.innerHTML = `<span class="section-icon">${sec.icon}</span><h2 class="section-title">${sec.title[currentLang] || sec.title.pt}</h2>`;
+    sectionEl.appendChild(header);
+
+    sec.items.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "menu-card";
+      card.dataset.sectionId = sec.id;
+      card.dataset.itemIdx = idx;
+
+      const nameKey = `name_${currentLang}`;
+      const descKey = `desc_${currentLang}`;
+      const name = item[nameKey] || item.name_pt;
+      const desc = item[descKey] || item.desc_pt || "";
+
+      const tagsHtml = (item.tags || []).map(t => {
+        const tm = TAG_MAP[t];
+        const label = TAG_LABELS[t]?.[currentLang] || TAG_LABELS[t]?.pt || t;
+        return tm ? `<span class="tag-pill ${tm.cls}">${tm.icon} ${label}</span>` : "";
+      }).join("");
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-name">${name}</div>
+          <div class="card-price">${item.price}</div>
+        </div>
+        ${desc ? `<div class="card-desc">${desc}</div>` : ""}
+        ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ""}
+      `;
+
+      sectionEl.appendChild(card);
+    });
+
+    menuContent.appendChild(sectionEl);
+  });
+
+  /* ── Adjust spacer & sticky positions ── */
+  function adjustLayout() {
+    const hdr = document.getElementById("site-header");
+    const bar = document.getElementById("info-bar");
+    const hH = hdr.offsetHeight;
+    const bH = bar.offsetHeight;
+    const nav = document.getElementById("cat-nav");
+    const spacer = document.getElementById("spacer");
+
+    // position info bar just below header
+    bar.style.top = hH + "px";
+
+    // nav sticks below info bar
+    nav.style.top = (hH + bH) + "px";
+
+    // spacer fills height of header + info bar + nav
+    const nH = nav.offsetHeight;
+    spacer.style.height = (hH + bH + nH) + "px";
+
+    document.documentElement.style.setProperty("--header-height", hH + "px");
+    document.documentElement.style.setProperty("--infobar-height", bH + "px");
+  }
+
+  /* ── Intersection Observer for active tab ── */
+  let ticking = false;
+  function updateActiveTab() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const hdr = document.getElementById("site-header");
+      const bar = document.getElementById("info-bar");
+      const nav = document.getElementById("cat-nav");
+      const offset = hdr.offsetHeight + bar.offsetHeight + nav.offsetHeight + 20;
+      let current = null;
+      MENU_DATA.sections.forEach(sec => {
+        const el = document.getElementById("sec-" + sec.id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          current = sec.id;
+        }
+      });
+      if (current && current !== activeSection) {
+        activeSection = current;
+        document.querySelectorAll(".cat-tab").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.id === activeSection);
+        });
+        // scroll active tab into view in nav
+        const activeBtn = catNav.querySelector(`.cat-tab[data-id="${activeSection}"]`);
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      }
+      ticking = false;
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveTab, { passive: true });
+
+  function scrollToSection(id) {
+    const el = document.getElementById("sec-" + id);
+    if (!el) return;
+    const hdr = document.getElementById("site-header");
+    const bar = document.getElementById("info-bar");
+    const nav = document.getElementById("cat-nav");
+    const offset = hdr.offsetHeight + bar.offsetHeight + nav.offsetHeight + 8;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+
+  /* ── Update static UI text ── */
+  function updateStaticUI(lang) {
+    // Header concept
+    document.getElementById("header-concept").textContent = RESTAURANT_INFO.concept[lang] || RESTAURANT_INFO.concept.pt;
+
+    // Info hours
+    const days = RESTAURANT_INFO.days[lang] || RESTAURANT_INFO.days.pt;
+    document.getElementById("info-hours").innerHTML = `🕙 <span>${days}</span>&nbsp;${RESTAURANT_INFO.hours}`;
+
+    // Directions button
+    document.getElementById("directions-label").textContent = UI_STRINGS.directions[lang] || UI_STRINGS.directions.pt;
+    document.getElementById("btn-directions").href = RESTAURANT_INFO.maps_url;
+
+    // Category tabs
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      const sec = MENU_DATA.sections.find(s => s.id === btn.dataset.id);
+      if (sec) {
+        btn.querySelector(".cat-label").textContent = sec.title[lang] || sec.title.pt;
+      }
+    });
+
+    // Section headers
+    document.querySelectorAll(".section-title").forEach(el => {
+      const sec = MENU_DATA.sections.find(s => el.closest(".menu-section")?.id === "sec-" + s.id);
+      if (sec) el.textContent = sec.title[lang] || sec.title.pt;
+    });
+
+    // Menu cards
+    document.querySelectorAll(".menu-card").forEach(card => {
+      const secId = card.dataset.sectionId;
+      const idx = parseInt(card.dataset.itemIdx, 10);
+      const sec = MENU_DATA.sections.find(s => s.id === secId);
+      if (!sec) return;
+      const item = sec.items[idx];
+      if (!item) return;
+
+      const name = item[`name_${lang}`] || item.name_pt;
+      const desc = item[`desc_${lang}`] || item.desc_pt || "";
+
+      card.querySelector(".card-name").textContent = name;
+
+      let descEl = card.querySelector(".card-desc");
+      if (desc) {
+        if (!descEl) {
+          descEl = document.createElement("div");
+          descEl.className = "card-desc";
+          card.querySelector(".card-top").insertAdjacentElement("afterend", descEl);
+        }
+        descEl.textContent = desc;
+      } else if (descEl) {
+        descEl.remove();
+      }
+
+      // Update tag labels
+      card.querySelectorAll(".tag-pill").forEach((pill, ti) => {
+        const tag = (item.tags || [])[ti];
+        if (!tag) return;
+        const tm = TAG_MAP[tag];
+        const label = TAG_LABELS[tag]?.[lang] || TAG_LABELS[tag]?.pt || tag;
+        pill.textContent = (tm ? tm.icon + " " : "") + label;
+      });
+    });
+
+    document.documentElement.lang = lang;
+  }
+
+  /* ── Switch language with fade ── */
+  function switchLang(lang) {
+    if (lang === currentLang) return;
+    const fadedEls = document.querySelectorAll(".lang-fade");
+    fadedEls.forEach(el => el.classList.add("fading"));
+
+    setTimeout(() => {
+      currentLang = lang;
+      localStorage.setItem("pateo-lang", lang);
+
+      updateStaticUI(lang);
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      fadedEls.forEach(el => el.classList.remove("fading"));
+    }, 180);
+  }
+
+  /* ── Init ── */
+  updateStaticUI(currentLang);
+  window.addEventListener("load", adjustLayout);
+  window.addEventListener("resize", adjustLayout);
+  // Also adjust after fonts load (can change heights)
+  document.fonts.ready.then(adjustLayout);
+  // Small defer to be safe
+  setTimeout(adjustLayout, 300);
+
+})();
+</script>
+</body>
+</html>
